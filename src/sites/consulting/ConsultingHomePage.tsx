@@ -93,7 +93,7 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
 
         {/* Header */}
         <div style={{background:'#0E1A24',color:'#FFFFFF'}}>
-          <div className="padh" style={{maxWidth:'1200px',margin:'0 auto',padding:'20px 32px',display:'flex',flexWrap:'wrap',gap:'12px 32px',alignItems:'center',justifyContent:'space-between'}}>
+          <div className="padh" style={{maxWidth:'1440px',margin:'0 auto',padding:'20px 32px',display:'flex',flexWrap:'wrap',gap:'12px 32px',alignItems:'center',justifyContent:'space-between'}}>
             <div style={{display:'flex',alignItems:'center',gap:'14px'}}>
               <Star size={22} />
               <div className="brand" style={{fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'23px',fontWeight:400}}>Begarys Otarov</div>
@@ -109,7 +109,7 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
 
         {/* Hero */}
         <div style={{background:'#F0F0F0'}}>
-          <div className="pad" style={{maxWidth:'1200px',margin:'0 auto',padding:'80px 32px 88px',display:'flex',flexWrap:'wrap',gap:'64px 72px',alignItems:'center'}}>
+          <div className="pad" style={{maxWidth:'1440px',margin:'0 auto',padding:'80px 32px 88px',display:'flex',flexWrap:'wrap',gap:'64px 72px',alignItems:'center'}}>
             <div style={{flex:'1 1 540px',minWidth:0}}>
               <div style={{margin:'0 0 28px',fontSize:'14px',fontWeight:600,letterSpacing:'.14em',color:ACCENT}}>BUSINESS CONSULTING | DOHA, QATAR</div>
               <h1 className="h1" style={{margin:'0 0 28px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'clamp(40px,5.4vw,68px)',lineHeight:1.08,fontWeight:400,letterSpacing:'-0.015em',maxWidth:'760px'}}>Explore Business Opportunities in Qatar</h1>
@@ -122,7 +122,7 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
             </div>
           </div>
           <div style={{borderTop:'1px solid #C9CDD1'}}>
-            <div style={{maxWidth:'1200px',margin:'0 auto',padding:'0 32px',display:'flex',flexWrap:'wrap'}}>
+            <div style={{maxWidth:'1440px',margin:'0 auto',padding:'0 32px',display:'flex',flexWrap:'wrap'}}>
               <div style={{flex:'1 1 260px',padding:'28px 0',display:'flex',alignItems:'baseline',gap:'12px'}}><span style={{fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'40px',lineHeight:1,fontWeight:600}}>$100</span><span style={{fontSize:'17px',color:'#3A4651'}}>/ 30 minutes</span></div>
               <div style={{flex:'1 1 260px',padding:'28px 0 28px 32px',borderLeft:'1px solid #C9CDD1',fontSize:'17px',color:'#3A4651',display:'flex',alignItems:'center'}}>Private online consultation</div>
               <div style={{flex:'1 1 260px',padding:'28px 0 28px 32px',borderLeft:'1px solid #C9CDD1',fontSize:'17px',color:'#3A4651',display:'flex',alignItems:'center'}}>One service, one price, no packages</div>
@@ -132,7 +132,7 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
 
         {/* Opportunities */}
         <div id="consultation">
-          <div className="pad" style={{maxWidth:'1200px',margin:'0 auto',padding:'88px 32px',display:'flex',flexWrap:'wrap',gap:'48px 80px',alignItems:'flex-start'}}>
+          <div className="pad" style={{maxWidth:'1440px',margin:'0 auto',padding:'88px 32px',display:'flex',flexWrap:'wrap',gap:'48px 80px',alignItems:'flex-start'}}>
             <div style={{flex:'1 1 340px',minWidth:0,maxWidth:'440px'}}>
               <h2 className="h2" style={{margin:'0 0 24px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'40px',lineHeight:1.18,fontWeight:400}}>What Opportunities Are You Looking For in Qatar?</h2>
               <div style={{width:'120px',height:'1px',background:'#0E1A24',margin:'0 0 24px'}}></div>
@@ -151,7 +151,7 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
 
         {/* Value props */}
         <div style={{position:'relative',overflow:'hidden',background:'#0E1A24',color:'#FFFFFF'}}>
-          <div className="pad" style={{position:'relative',maxWidth:'1200px',margin:'0 auto',padding:'88px 32px',display:'flex',flexWrap:'wrap',gap:'56px 80px',alignItems:'flex-start'}}>
+          <div className="pad" style={{position:'relative',maxWidth:'1440px',margin:'0 auto',padding:'88px 32px',display:'flex',flexWrap:'wrap',gap:'56px 80px',alignItems:'flex-start'}}>
             <div style={{flex:'1 1 340px',minWidth:0,maxWidth:'440px'}}>
               <h2 className="h2" style={{margin:'0 0 24px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'40px',lineHeight:1.18,fontWeight:400}}>Make Your Next Business Move With Clarity</h2>
               <div style={{width:'120px',height:'1px',background:'#FFFFFF'}}></div>
@@ -175,7 +175,7 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
 
         {/* About */}
         <div id="about" style={{background:'#F0F0F0'}}>
-          <div className="pad" style={{maxWidth:'1200px',margin:'0 auto',padding:'88px 32px 72px',display:'flex',flexWrap:'wrap',gap:'48px 80px',alignItems:'flex-start'}}>
+          <div className="pad" style={{maxWidth:'1440px',margin:'0 auto',padding:'88px 32px 72px',display:'flex',flexWrap:'wrap',gap:'48px 80px',alignItems:'flex-start'}}>
             <div style={{flex:'1 1 340px',minWidth:0,maxWidth:'440px'}}>
               <h2 className="h2" style={{margin:'0 0 24px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'40px',lineHeight:1.18,fontWeight:400}}>Meet Your Consultant</h2>
               <div style={{width:'120px',height:'1px',background:'#0E1A24',margin:'0 0 24px'}}></div>
@@ -191,7 +191,7 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
 
         {/* Clients */}
         <div style={{background:'#F0F0F0'}}>
-          <div style={{maxWidth:'1200px',margin:'0 auto',padding:'0 32px 88px'}}>
+          <div style={{maxWidth:'1440px',margin:'0 auto',padding:'0 32px 88px'}}>
             <h2 className="h2" style={{margin:'0 0 40px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'40px',lineHeight:1.18,fontWeight:400}}>Our Clients</h2>
             <div className="cg" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))',borderTop:'1px solid #C9CDD1'}}>
               {clients.map((c, i) => (
@@ -205,7 +205,7 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
 
         {/* How it works */}
         <div>
-          <div className="pad" style={{maxWidth:'1200px',margin:'0 auto',padding:'88px 32px'}}>
+          <div className="pad" style={{maxWidth:'1440px',margin:'0 auto',padding:'88px 32px'}}>
             <h2 className="h2" style={{margin:'0 0 56px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'40px',lineHeight:1.18,fontWeight:400}}>How It Works</h2>
             <div style={{display:'flex',flexWrap:'wrap',gap:'40px 56px',borderTop:'1px solid #0E1A24',paddingTop:'40px'}}>
               {[
@@ -227,7 +227,7 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
 
         {/* FAQ */}
         <div id="faq" style={{background:'#F0F0F0'}}>
-          <div className="pad" style={{maxWidth:'900px',margin:'0 auto',padding:'88px 32px'}}>
+          <div className="pad" style={{maxWidth:'1000px',margin:'0 auto',padding:'88px 32px'}}>
             <h2 className="h2" style={{margin:'0 0 40px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'40px',lineHeight:1.18,fontWeight:400}}>Frequently Asked Questions</h2>
             {[
               { q: 'Who is this consultation for?', a: 'For entrepreneurs, investors, and companies interested in exploring business opportunities in Qatar.' },
@@ -247,7 +247,7 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
         {/* Booking */}
         <div id="book" style={{position:'relative',overflow:'hidden',background:'#0E1A24',color:'#FFFFFF'}}>
           <div className="pattern-light" style={{position:'absolute',top:0,right:0,bottom:0,left:0}} aria-hidden="true"></div>
-          <div className="pad" style={{position:'relative',maxWidth:'1200px',margin:'0 auto',padding:'88px 32px',display:'flex',flexWrap:'wrap',gap:'48px 80px',alignItems:'flex-start',justifyContent:'space-between'}}>
+          <div className="pad" style={{position:'relative',maxWidth:'1440px',margin:'0 auto',padding:'88px 32px',display:'flex',flexWrap:'wrap',gap:'48px 80px',alignItems:'flex-start',justifyContent:'space-between'}}>
             <div style={{flex:'1 1 480px',minWidth:0,maxWidth:'680px'}}>
               <Star size={28} />
               <h2 className="h2" style={{margin:'28px 0 20px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'44px',lineHeight:1.15,fontWeight:400}}>Let's Explore Your Business Opportunities in Qatar.</h2>
@@ -314,7 +314,7 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
               <polygon points="1350,160 1372,34 1394,160"></polygon>
             </g>
           </svg>
-          <div style={{position:'relative',maxWidth:'1200px',margin:'0 auto',padding:'64px 32px 190px',display:'flex',flexWrap:'wrap',gap:'28px 64px',justifyContent:'space-between',alignItems:'flex-start'}}>
+          <div style={{position:'relative',maxWidth:'1440px',margin:'0 auto',padding:'64px 32px 190px',display:'flex',flexWrap:'wrap',gap:'28px 64px',justifyContent:'space-between',alignItems:'flex-start'}}>
             <div style={{flex:'1 1 360px'}}>
               <div style={{fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'26px',fontWeight:400,marginBottom:'6px'}}>Begarys Otarov</div>
               <div style={{fontSize:'16px',color:'#3A4651',marginBottom:'18px'}}>Business Consulting | Doha, Qatar</div>
