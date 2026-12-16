@@ -256,6 +256,10 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
                 <div style={{display:'flex',alignItems:'baseline',gap:'10px',marginBottom:'24px'}}><span className="bigprice" style={{fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'52px',lineHeight:1,fontWeight:600}}>$100</span><span style={{fontSize:'17px',color:'#D5DBE0'}}>/ 30 minutes</span></div>
                 <div style={{fontSize:'16px',color:'#D5DBE0',margin:'0 0 28px'}}>Pay online, then choose a time that suits you.</div>
                 <a className="btn" href={PAY_URL} style={{display:'block',textAlign:'center',background:'#FFFFFF',color:'#0E1A24',padding:'18px 28px',fontSize:'18px',fontWeight:600}}>Book Your Consultation</a>
+                <div style={{marginTop:'20px',paddingTop:'20px',borderTop:'1px solid rgba(255,255,255,0.2)',fontSize:'15px',color:'#D5DBE0'}}>
+                  <div style={{marginBottom:'8px'}}>Or pay via Kaspi:</div>
+                  <div style={{fontFamily:'monospace',fontSize:'18px',color:'#FFFFFF',fontWeight:600}}>+7 777 010 62 19</div>
+                </div>
               </div>
             </div>
             <div className="cal" style={{flex:'0 1 460px',minWidth:'300px',color:'#0E1A24',background:'#FFFFFF',border:'1px solid #C9CDD1',borderRadius:'28px',overflow:'hidden',boxShadow:'0 18px 50px rgba(14,26,36,.10)'}}>
