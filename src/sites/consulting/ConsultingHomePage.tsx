@@ -1,289 +1,334 @@
-import React, { lazy, Suspense } from 'react';
+import React from 'react';
 import { Language } from '@/types';
-import { consultingContent } from './data/consultingContent';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-
-// Shared components
-const ContactForm = lazy(() => import('@/components/ContactForm'));
-const Partners = lazy(() => import('@/components/Partners'));
 
 interface ConsultingHomePageProps {
   lang: Language;
   setLang: (lang: Language) => void;
 }
 
-const ConsultingHomePage: React.FC<ConsultingHomePageProps> = ({ lang, setLang }) => {
-  const content = consultingContent;
+const ACCENT = '#2251FF';
+const PAY_URL = 'https://calendar.app.google/yWxtkH91VpHvCeEW6';
+
+const Star = ({ size = 24, fill = '#FFFFFF' }: { size?: number; fill?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z" fill={fill} />
+  </svg>
+);
+
+const clients = [
+  { src: '/assets/95964747c1f677a7d65d6cbec5e5ed6e.png', alt: 'Transforma Travel Group' },
+  { src: '/assets/6badd68532765baeb3f27763e9e580e7.png', alt: 'Qalan' },
+  { src: '/assets/ed688ddff7c1905d677b9e098c43d420.png', alt: 'Unitake Films' },
+  { src: '/assets/6fa5c42cfa73c25225fc0dae236f9459.png', alt: 'Client logo' },
+  { src: '/assets/b724da72d81ac89b121872eca251a939.png', alt: 'Blackhouse' },
+  { src: '/assets/8cf909e0a11b988cc6a4cceda3c45003.png', alt: 'Caring Hands' },
+  { src: '/assets/43065c9315855e3ed32e2498850ac9d9.png', alt: 'Client logo' },
+  { src: '/assets/3ab3f97c4640501db367197fe1480938.png', alt: 'FiftyFive Group' },
+  { src: '/assets/4aed478c6a53ed0b4bf2f39c7aac377e.png', alt: 'Newoon' },
+  { src: '/assets/3193906822d174e72718f00cba4bac7a.png', alt: 'Client logo' },
+  { src: '/assets/73bcc71bf50e39d079a7bab92e0cb1fa.png', alt: 'Parqour' },
+  { src: '/assets/38f5ea1bfff1dbe9865d7f7d741921b7.png', alt: 'musa' },
+  { src: '/assets/54b4a533fccf8b1197434fdc042b2474.png', alt: 'ATFX' },
+  { src: '/assets/cc3375436d0bf180399f9032f888d37a.png', alt: 'Client logo' },
+  { src: '/assets/48f711989012f85735aaea9609fcb483.png', alt: 'Darumen' },
+];
+
+const industries = [
+  'Manufacturing & Industry',
+  'Logistics & E-commerce',
+  'Agriculture & Food Security',
+  'Healthcare',
+  'Food & Consumer Products',
+  'Technology & Startups',
+  'Investment & Partnerships',
+  'Other Business Opportunities',
+];
+
+const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
+  const now = new Date();
+  let y = now.getFullYear();
+  let m = now.getMonth();
+  let today = now.getDate();
+  let days = new Date(y, m + 1, 0).getDate();
+  if (days - today < 3) { m += 1; today = 0; if (m > 11) { m = 0; y += 1; } days = new Date(y, m + 1, 0).getDate(); }
+  const first = new Date(y, m, 1);
+  const lead = (first.getDay() + 6) % 7;
+  const monthName = first.toLocaleString('en-US', { month: 'long' });
+  const cells: { blank?: boolean; avail?: boolean; off?: boolean; isToday?: boolean; label: string }[] = [];
+  for (let i = 0; i < lead; i++) cells.push({ blank: true, label: '' });
+  for (let d = 1; d <= days; d++) cells.push({ avail: d > today, off: d <= today, isToday: d === today, label: String(d) });
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header lang={lang} setLang={setLang} />
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600&family=Noto+Serif+Display:wght@400;600&family=Noto+Kufi+Arabic:wght@500&display=swap');
+        html{scroll-behavior:smooth}
+        @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+        body{margin:0}
+        a{text-decoration:none;color:inherit}
+        a.nav:hover{text-decoration:underline}
+        a.btn:hover{filter:brightness(1.1)}
+        a.day:hover{background:${ACCENT}!important;color:#FFFFFF!important}
+        a:focus-visible,summary:focus-visible{outline:3px solid #8CA6FF;outline-offset:3px}
+        .pattern-light{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='.06' stroke-width='1'%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3Crect x='16' y='16' width='40' height='40' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");background-size:72px 72px}
+        details>summary{list-style:none;cursor:pointer}
+        details>summary::-webkit-details-marker{display:none}
+        details>summary::after{content:"+";float:right;font-size:28px;line-height:1;font-weight:300;color:${ACCENT}}
+        details[open]>summary::after{content:"−"}
+        @media (max-width:720px){
+          .pad{padding-top:56px!important;padding-bottom:56px!important;padding-left:20px!important;padding-right:20px!important;gap:36px 40px!important}
+          .h2{font-size:30px!important}
+          .h1{font-size:36px!important}
+          .navh{display:none!important}
+          .brand{font-size:19px!important}
+          .ph{flex:1 1 100%!important;max-width:280px}
+          .cal{flex:1 1 100%!important}
+          .cg{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+          .cc{height:92px!important}
+          .bigprice{font-size:44px!important}
+        }
+      `}</style>
 
-      <main className="flex-grow">
-        {/* Hero Section */}
-        <section className="relative min-h-[520px] md:min-h-[560px] lg:min-h-[600px] flex items-center overflow-hidden pt-20 md:pt-24 lg:pt-28">
-          {/* Background image */}
-          <picture className="absolute inset-0 w-full h-full">
-            <source type="image/avif" srcSet="/images/hero/hero-main-1264w.avif" />
-            <source type="image/webp" srcSet="/images/hero/hero-main-1264w.webp" />
-            <img
-              src="/images/hero/hero-main.jpeg"
-              alt=""
-              className="w-full h-full object-cover object-[75%_center] md:object-[70%_center] lg:object-center"
-              width="1264"
-              height="842"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
+      <div style={{background:'#FFFFFF',color:'#0E1A24',fontFamily:"'Noto Sans',system-ui,sans-serif",fontWeight:300,fontSize:'18px',lineHeight:1.65}}>
 
-          {/* Dark overlay - base layer */}
-          <div className="absolute inset-0 bg-slate-900/40" aria-hidden="true" />
-
-          {/* Gradient overlay - stronger on left */}
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/60 to-slate-900/20 md:from-slate-900/85 md:via-slate-900/50 md:to-slate-900/15" aria-hidden="true" />
-
-          {/* Additional top gradient for mobile text readability */}
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-900/40 via-transparent to-transparent md:hidden" aria-hidden="true" />
-
-          {/* Content container */}
-          <div className="container mx-auto px-6 relative z-10 py-16 md:py-20 lg:py-24">
-            <div className="max-w-[640px] lg:max-w-[720px]">
-              {/* Badge */}
-              <div className="inline-block mb-5 md:mb-6">
-                <span className="inline-flex items-center px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white text-sm font-semibold tracking-wide shadow-sm">
-                  {content.hero.badge[lang]}
-                </span>
-              </div>
-
-              {/* H1 */}
-              <h1 className="text-3xl sm:text-4xl md:text-[2.75rem] lg:text-5xl xl:text-6xl font-extrabold text-white leading-[1.1] tracking-tight mb-5 md:mb-6">
-                {content.hero.headline[lang]}
-              </h1>
-
-              {/* Description */}
-              <p className="text-[15px] sm:text-lg md:text-xl text-white/90 leading-[1.55] sm:leading-normal mb-14 md:mb-12 max-w-[540px]">
-                {content.hero.subheadline[lang]}
-              </p>
-
-              {/* CTA buttons */}
-              <div className="flex flex-col sm:flex-row gap-4">
-                <a
-                  href="#contacts"
-                  className="inline-flex items-center justify-center px-7 py-4 bg-qatar-maroon hover:bg-qatar-maroon-dark text-white font-bold text-base rounded-xl shadow-lg shadow-qatar-maroon/30 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 min-h-[48px]"
-                >
-                  {content.hero.primaryCTA[lang]}
-                  <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </a>
-                <a
-                  href="#consulting-areas"
-                  className="inline-flex items-center justify-center px-7 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-bold text-base rounded-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 min-h-[48px]"
-                >
-                  {content.hero.secondaryCTA[lang]}
-                </a>
-              </div>
+        {/* Header */}
+        <div style={{background:'#0E1A24',color:'#FFFFFF'}}>
+          <div className="padh" style={{maxWidth:'1200px',margin:'0 auto',padding:'20px 32px',display:'flex',flexWrap:'wrap',gap:'12px 32px',alignItems:'center',justifyContent:'space-between'}}>
+            <div style={{display:'flex',alignItems:'center',gap:'14px'}}>
+              <Star size={22} />
+              <div className="brand" style={{fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'23px',fontWeight:400}}>Begarys Otarov</div>
+            </div>
+            <div style={{display:'flex',flexWrap:'wrap',gap:'10px 28px',alignItems:'center',fontSize:'16px',fontWeight:400}}>
+              <a className="nav navh" href="#about">About</a>
+              <a className="nav navh" href="#consultation">Consultation</a>
+              <a className="nav navh" href="#faq">FAQ</a>
+              <a className="btn" href={PAY_URL} style={{background:ACCENT,color:'#FFFFFF',padding:'11px 22px',fontWeight:600}}>Book a Call</a>
             </div>
           </div>
-        </section>
+        </div>
 
-        {/* Consulting Areas */}
-        <section id="consulting-areas" className="py-24 md:py-32 bg-white dark:bg-qatar-night">
-          <div className="container mx-auto px-6">
-            <div className="max-w-3xl mx-auto text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-6">
-                {content.consultingAreas.title[lang]}
-              </h2>
-              <p className="text-xl text-slate-600 dark:text-slate-300">
-                {content.consultingAreas.subtitle[lang]}
-              </p>
+        {/* Hero */}
+        <div style={{background:'#F0F0F0'}}>
+          <div className="pad" style={{maxWidth:'1200px',margin:'0 auto',padding:'80px 32px 88px',display:'flex',flexWrap:'wrap',gap:'64px 72px',alignItems:'center'}}>
+            <div style={{flex:'1 1 540px',minWidth:0}}>
+              <div style={{margin:'0 0 28px',fontSize:'14px',fontWeight:600,letterSpacing:'.14em',color:ACCENT}}>BUSINESS CONSULTING | DOHA, QATAR</div>
+              <h1 className="h1" style={{margin:'0 0 28px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'clamp(40px,5.4vw,68px)',lineHeight:1.08,fontWeight:400,letterSpacing:'-0.015em',maxWidth:'760px'}}>Explore Business Opportunities in Qatar</h1>
+              <p style={{margin:'0 0 40px',fontSize:'21px',lineHeight:1.55,color:'#3A4651',maxWidth:'600px'}}>Discover how the Qatari market works, identify relevant opportunities, and understand the practical steps for entering the market.</p>
+              <a className="btn" href={PAY_URL} style={{display:'inline-block',background:ACCENT,color:'#FFFFFF',padding:'18px 36px',fontSize:'18px',fontWeight:600}}>Book a Consultation</a>
             </div>
+            <div className="ph" style={{flex:'0 1 380px',minWidth:'260px',position:'relative'}}>
+              <div style={{position:'absolute',top:'22px',left:'22px',right:'-22px',bottom:'-22px',background:'#0E1A24'}} aria-hidden="true"></div>
+              <img src="/assets/2565c4fcc7b196b0f383679183d89da3.jpg" alt="Begarys Otarov" style={{position:'relative',display:'block',width:'100%',aspectRatio:'4 / 5',objectFit:'cover',objectPosition:'50% 20%'}} />
+            </div>
+          </div>
+          <div style={{borderTop:'1px solid #C9CDD1'}}>
+            <div style={{maxWidth:'1200px',margin:'0 auto',padding:'0 32px',display:'flex',flexWrap:'wrap'}}>
+              <div style={{flex:'1 1 260px',padding:'28px 0',display:'flex',alignItems:'baseline',gap:'12px'}}><span style={{fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'40px',lineHeight:1,fontWeight:600}}>$100</span><span style={{fontSize:'17px',color:'#3A4651'}}>/ 30 minutes</span></div>
+              <div style={{flex:'1 1 260px',padding:'28px 0 28px 32px',borderLeft:'1px solid #C9CDD1',fontSize:'17px',color:'#3A4651',display:'flex',alignItems:'center'}}>Private online consultation</div>
+              <div style={{flex:'1 1 260px',padding:'28px 0 28px 32px',borderLeft:'1px solid #C9CDD1',fontSize:'17px',color:'#3A4651',display:'flex',alignItems:'center'}}>One service, one price, no packages</div>
+            </div>
+          </div>
+        </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {content.consultingAreas.areas.map((area, index) => (
-                <div
-                  key={index}
-                  className="p-8 bg-slate-50 dark:bg-white/[0.04] hover:bg-white dark:hover:bg-white/[0.07] border border-slate-100 dark:border-white/10 hover:border-qatar-maroon/20 dark:hover:border-rose-400/30 rounded-2xl transition-all hover:shadow-lg dark:hover:shadow-black/20 group"
-                >
-                  <div className="w-14 h-14 bg-qatar-maroon/10 dark:bg-rose-400/10 text-qatar-maroon dark:text-rose-400 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                    <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      {area.icon === 'target' && <><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></>}
-                      {area.icon === 'trending-up' && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />}
-                      {area.icon === 'rocket' && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />}
-                      {area.icon === 'users' && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />}
-                      {area.icon === 'settings' && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />}
-                      {area.icon === 'compass' && <><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></>}
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
-                    {area.title[lang]}
-                  </h3>
-                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {area.description[lang]}
-                  </p>
+        {/* Opportunities */}
+        <div id="consultation">
+          <div className="pad" style={{maxWidth:'1200px',margin:'0 auto',padding:'88px 32px',display:'flex',flexWrap:'wrap',gap:'48px 80px',alignItems:'flex-start'}}>
+            <div style={{flex:'1 1 340px',minWidth:0,maxWidth:'440px'}}>
+              <h2 className="h2" style={{margin:'0 0 24px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'40px',lineHeight:1.18,fontWeight:400}}>What Opportunities Are You Looking For in Qatar?</h2>
+              <div style={{width:'120px',height:'1px',background:'#0E1A24',margin:'0 0 24px'}}></div>
+              <p style={{margin:0,fontSize:'18px',color:'#3A4651'}}>Qatar offers opportunities across multiple industries. Every business has different needs, so each consultation is tailored to your specific situation.</p>
+            </div>
+            <div style={{flex:'2 1 520px',minWidth:0,display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:'0 48px',borderBottom:'1px solid #C9CDD1'}}>
+              {industries.map((ind) => (
+                <div key={ind} style={{display:'flex',gap:'16px',alignItems:'center',padding:'22px 0',borderTop:'1px solid #C9CDD1',fontSize:'20px',fontWeight:400}}>
+                  <Star size={14} fill="#0E1A24" />
+                  {ind}
                 </div>
               ))}
             </div>
           </div>
-        </section>
+        </div>
 
-        {/* Who We Help */}
-        <section className="py-24 md:py-32 bg-slate-50 dark:bg-qatar-night-surface">
-          <div className="container mx-auto px-6">
-            <div className="max-w-3xl mx-auto text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-6">
-                {content.whoWeHelp.title[lang]}
-              </h2>
-              <p className="text-xl text-slate-600 dark:text-slate-300">
-                {content.whoWeHelp.subtitle[lang]}
-              </p>
+        {/* Value props */}
+        <div style={{position:'relative',overflow:'hidden',background:'#0E1A24',color:'#FFFFFF'}}>
+          <div className="pad" style={{position:'relative',maxWidth:'1200px',margin:'0 auto',padding:'88px 32px',display:'flex',flexWrap:'wrap',gap:'56px 80px',alignItems:'flex-start'}}>
+            <div style={{flex:'1 1 340px',minWidth:0,maxWidth:'440px'}}>
+              <h2 className="h2" style={{margin:'0 0 24px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'40px',lineHeight:1.18,fontWeight:400}}>Make Your Next Business Move With Clarity</h2>
+              <div style={{width:'120px',height:'1px',background:'#FFFFFF'}}></div>
             </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {content.whoWeHelp.audience.map((item, index) => (
-                <div
-                  key={index}
-                  className="p-6 bg-white dark:bg-white/[0.04] rounded-xl border border-slate-100 dark:border-white/10 hover:border-qatar-maroon/30 dark:hover:border-rose-400/30 hover:shadow-md dark:hover:shadow-black/20 transition-all"
-                >
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                    {item.title[lang]}
-                  </h3>
-                  <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                    {item.description[lang]}
-                  </p>
+            <div style={{flex:'2 1 520px',minWidth:0,display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'48px'}}>
+              {[
+                'An initial assessment of your business idea or existing company.',
+                'Relevant opportunities in the Qatari market.',
+                'Market conditions, potential challenges, and entry considerations.',
+                'Possible partners, institutions, and business development directions.',
+                'Practical next steps based on your objectives.',
+              ].map((text, i) => (
+                <div key={i} style={{display:'flex',gap:'18px',alignItems:'flex-start'}}>
+                  <Star size={16} />
+                  <div style={{fontSize:'18px',color:'#E4E8EC',paddingTop:'2px'}}>{text}</div>
                 </div>
               ))}
             </div>
           </div>
-        </section>
+        </div>
 
-        {/* Process */}
-        <section id="process" className="py-24 md:py-32 bg-white dark:bg-qatar-night">
-          <div className="container mx-auto px-6">
-            <div className="max-w-3xl mx-auto text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-6">
-                {content.process.title[lang]}
-              </h2>
-              <p className="text-xl text-slate-600 dark:text-slate-300">
-                {content.process.subtitle[lang]}
-              </p>
+        {/* About */}
+        <div id="about" style={{background:'#F0F0F0'}}>
+          <div className="pad" style={{maxWidth:'1200px',margin:'0 auto',padding:'88px 32px 72px',display:'flex',flexWrap:'wrap',gap:'48px 80px',alignItems:'flex-start'}}>
+            <div style={{flex:'1 1 340px',minWidth:0,maxWidth:'440px'}}>
+              <h2 className="h2" style={{margin:'0 0 24px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'40px',lineHeight:1.18,fontWeight:400}}>Meet Your Consultant</h2>
+              <div style={{width:'120px',height:'1px',background:'#0E1A24',margin:'0 0 24px'}}></div>
+              <div style={{fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'24px',color:ACCENT}}>Begarys Otarov</div>
             </div>
+            <div style={{flex:'2 1 520px',minWidth:0,maxWidth:'720px'}}>
+              <p style={{margin:'0 0 24px',fontSize:'21px',lineHeight:1.55,fontWeight:400}}>I am a business development consultant based in Doha, Qatar, working with entrepreneurs and companies exploring opportunities in the Qatari and wider GCC markets.</p>
+              <p style={{margin:'0 0 32px',color:'#3A4651'}}>Through my work with G2M International Consulting, I focus on connecting international businesses with relevant market opportunities and strategic partners.</p>
+              <div style={{borderTop:'1px solid #C9CDD1',paddingTop:'20px',fontSize:'17px',color:'#3A4651'}}><span style={{fontWeight:600,color:'#0E1A24'}}>Languages</span>&nbsp;&nbsp;Kazakh | Russian | English | Arabic | Turkish</div>
+            </div>
+          </div>
+        </div>
 
-            <div className="max-w-4xl mx-auto space-y-6">
-              {content.process.steps.map((step, index) => (
-                <div
-                  key={index}
-                  className="flex gap-6 p-6 bg-slate-50 dark:bg-white/[0.04] rounded-xl hover:bg-white dark:hover:bg-white/[0.07] hover:shadow-md dark:hover:shadow-black/20 transition-all border border-slate-100 dark:border-white/10"
-                >
-                  <div className="flex-shrink-0">
-                    <div className="w-12 h-12 bg-qatar-maroon text-white rounded-xl flex items-center justify-center font-bold text-lg">
-                      {step.number}
-                    </div>
-                  </div>
+        {/* Clients */}
+        <div style={{background:'#F0F0F0'}}>
+          <div style={{maxWidth:'1200px',margin:'0 auto',padding:'0 32px 88px'}}>
+            <h2 className="h2" style={{margin:'0 0 40px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'40px',lineHeight:1.18,fontWeight:400}}>Our Clients</h2>
+            <div className="cg" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))',borderTop:'1px solid #C9CDD1'}}>
+              {clients.map((c, i) => (
+                <div key={i} className="cc" style={{display:'flex',alignItems:'center',justifyContent:'center',height:'128px',padding:'0 24px',borderBottom:'1px solid #C9CDD1'}}>
+                  <img src={c.src} alt={c.alt} style={{maxWidth:'100%',maxHeight:'68px',width:'auto',height:'auto',objectFit:'contain'}} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* How it works */}
+        <div>
+          <div className="pad" style={{maxWidth:'1200px',margin:'0 auto',padding:'88px 32px'}}>
+            <h2 className="h2" style={{margin:'0 0 56px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'40px',lineHeight:1.18,fontWeight:400}}>How It Works</h2>
+            <div style={{display:'flex',flexWrap:'wrap',gap:'40px 56px',borderTop:'1px solid #0E1A24',paddingTop:'40px'}}>
+              {[
+                { num: '01', title: 'Book', desc: 'Choose a convenient time for your consultation.' },
+                { num: '02', title: 'Prepare', desc: 'Share a brief description of your business and objectives.' },
+                { num: '03', title: 'Meet', desc: 'Join a private 30-minute online consultation.' },
+              ].map((step) => (
+                <div key={step.num} style={{flex:'1 1 260px',minWidth:0,display:'flex',gap:'20px',alignItems:'flex-start'}}>
+                  <div style={{flex:'0 0 auto',width:'48px',height:'48px',border:'1px solid currentColor',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'16px',fontWeight:300,letterSpacing:'.02em'}}>{step.num}</div>
                   <div>
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-                      {step.title[lang]}
-                    </h3>
-                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {step.description[lang]}
-                    </p>
+                    <div style={{fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'26px',lineHeight:1.2,marginBottom:'8px'}}>{step.title}</div>
+                    <div style={{fontSize:'17px',color:'#3A4651'}}>{step.desc}</div>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-        </section>
-
-        {/* Why G2M */}
-        <section className="py-24 md:py-32 bg-slate-50 dark:bg-qatar-night-surface">
-          <div className="container mx-auto px-6">
-            <div className="max-w-3xl mx-auto text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-6">
-                {content.whyG2M.title[lang]}
-              </h2>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {content.whyG2M.reasons.map((reason, index) => (
-                <div key={index} className="p-6 bg-white dark:bg-white/[0.04] rounded-xl border border-slate-100 dark:border-white/10">
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                    {reason.title[lang]}
-                  </h3>
-                  <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                    {reason.description[lang]}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        </div>
 
         {/* FAQ */}
-        <section id="faq" className="py-24 md:py-32 bg-white dark:bg-qatar-night">
-            <div className="container mx-auto px-6">
-              <div className="max-w-3xl mx-auto text-center mb-16">
-                <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-6">
-                  {content.faq.title[lang]}
-                </h2>
-              </div>
+        <div id="faq" style={{background:'#F0F0F0'}}>
+          <div className="pad" style={{maxWidth:'900px',margin:'0 auto',padding:'88px 32px'}}>
+            <h2 className="h2" style={{margin:'0 0 40px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'40px',lineHeight:1.18,fontWeight:400}}>Frequently Asked Questions</h2>
+            {[
+              { q: 'Who is this consultation for?', a: 'For entrepreneurs, investors, and companies interested in exploring business opportunities in Qatar.' },
+              { q: 'Is the consultation industry-specific?', a: 'No. We can discuss businesses across different industries.' },
+              { q: 'How long is the consultation?', a: '30 minutes.' },
+              { q: 'How much does it cost?', a: '$100 per consultation.' },
+              { q: 'Is this an online meeting?', a: 'Yes. The consultation takes place online.' },
+            ].map((item, i, arr) => (
+              <details key={i} style={{borderTop: i === 0 ? '1px solid #0E1A24' : '1px solid #C9CDD1', borderBottom: i === arr.length - 1 ? '1px solid #0E1A24' : undefined, padding:'22px 0'}}>
+                <summary style={{fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'22px',lineHeight:1.3,paddingRight:'40px'}}>{item.q}</summary>
+                <p style={{margin:'16px 0 0',fontSize:'17px',color:'#3A4651',maxWidth:'680px'}}>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
 
-              <div className="max-w-3xl mx-auto space-y-4">
-                {content.faq.items.map((item, index) => (
-                  <details
-                    key={index}
-                    className="group p-6 bg-slate-50 dark:bg-white/[0.04] rounded-xl border border-slate-100 dark:border-white/10 hover:border-qatar-maroon/30 dark:hover:border-rose-400/30 transition-all"
-                  >
-                    <summary className="font-bold text-slate-900 dark:text-white cursor-pointer list-none flex items-center justify-between">
-                      {item.question[lang]}
-                      <svg
-                        className="w-5 h-5 text-qatar-maroon dark:text-rose-400 group-open:rotate-180 transition-transform"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </summary>
-                    <p className="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {item.answer[lang]}
-                    </p>
-                  </details>
-                ))}
+        {/* Booking */}
+        <div id="book" style={{position:'relative',overflow:'hidden',background:'#0E1A24',color:'#FFFFFF'}}>
+          <div className="pattern-light" style={{position:'absolute',top:0,right:0,bottom:0,left:0}} aria-hidden="true"></div>
+          <div className="pad" style={{position:'relative',maxWidth:'1200px',margin:'0 auto',padding:'88px 32px',display:'flex',flexWrap:'wrap',gap:'48px 80px',alignItems:'flex-start',justifyContent:'space-between'}}>
+            <div style={{flex:'1 1 480px',minWidth:0,maxWidth:'680px'}}>
+              <Star size={28} />
+              <h2 className="h2" style={{margin:'28px 0 20px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'44px',lineHeight:1.15,fontWeight:400}}>Let's Explore Your Business Opportunities in Qatar.</h2>
+              <p style={{margin:0,fontSize:'20px',color:'#D5DBE0'}}>Bring your idea, business challenge, or expansion plans. Let's discuss the possibilities.</p>
+              <div style={{maxWidth:'400px',marginTop:'40px',border:'1px solid #FFFFFF',padding:'36px 32px'}}>
+                <div style={{display:'flex',alignItems:'baseline',gap:'10px',marginBottom:'24px'}}><span className="bigprice" style={{fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'52px',lineHeight:1,fontWeight:600}}>$100</span><span style={{fontSize:'17px',color:'#D5DBE0'}}>/ 30 minutes</span></div>
+                <div style={{fontSize:'16px',color:'#D5DBE0',margin:'0 0 28px'}}>Pay online, then choose a time that suits you.</div>
+                <a className="btn" href={PAY_URL} style={{display:'block',textAlign:'center',background:'#FFFFFF',color:'#0E1A24',padding:'18px 28px',fontSize:'18px',fontWeight:600}}>Book Your Consultation</a>
               </div>
             </div>
-          </section>
-
-        {/* Paid service context before the shared form */}
-        <section className="py-20 md:py-24 bg-slate-50 dark:bg-qatar-night-surface">
-          <div className="container mx-auto px-6">
-            <div className="max-w-4xl mx-auto text-center">
-              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-5">
-                {content.finalCTA.title[lang]}
-              </h2>
-              <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
-                {content.finalCTA.subtitle[lang]}
-              </p>
-              <a
-                href="#contacts"
-                className="inline-flex items-center justify-center px-7 py-4 bg-qatar-maroon hover:bg-qatar-maroon-dark text-white font-bold text-base rounded-xl shadow-lg shadow-qatar-maroon/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] min-h-[48px]"
-              >
-                {content.finalCTA.cta[lang]}
-              </a>
+            <div className="cal" style={{flex:'0 1 460px',minWidth:'300px',color:'#0E1A24',background:'#FFFFFF',border:'1px solid #C9CDD1',borderRadius:'28px',overflow:'hidden',boxShadow:'0 18px 50px rgba(14,26,36,.10)'}}>
+              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'12px',padding:'22px 28px',background:'#F4F6F7',borderBottom:'1px solid #DDE1E4'}}>
+                <div style={{fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'30px',fontWeight:600,lineHeight:1.1,letterSpacing:'-0.01em'}}>Pick a time</div>
+                <div style={{border:'1px solid #C9CDD1',background:'#FFFFFF',borderRadius:'999px',padding:'8px 16px',fontSize:'14px',fontWeight:400,whiteSpace:'nowrap'}}>Times in GMT+3</div>
+              </div>
+              <div style={{padding:'32px 28px 12px'}}>
+                <div style={{textAlign:'center',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'26px',fontWeight:600,marginBottom:'24px'}}>Select a Day</div>
+                <div style={{textAlign:'center',fontSize:'16px',fontWeight:600,marginBottom:'20px'}}>{monthName} {y}</div>
+                <div style={{display:'grid',gridTemplateColumns:'repeat(7,minmax(0,1fr))',justifyItems:'center',marginBottom:'10px',fontSize:'13px',fontWeight:400,color:'#55606A'}}>
+                  <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+                </div>
+                <div style={{display:'grid',gridTemplateColumns:'repeat(7,minmax(0,1fr))',rowGap:'6px',justifyItems:'center'}}>
+                  {cells.map((cell, i) => {
+                    if (cell.blank) return <div key={i} style={{height:'44px'}}></div>;
+                    if (cell.avail) return (
+                      <a key={i} className="day" href={PAY_URL} target="_blank" rel="noopener" style={{width:'44px',height:'44px',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',background:`color-mix(in srgb, ${ACCENT} 10%, white)`,color:ACCENT,fontSize:'16px',fontWeight:400}}>{cell.label}</a>
+                    );
+                    return (
+                      <div key={i} style={{position:'relative',width:'44px',height:'44px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'16px',fontWeight:400,color:'#55606A'}}>
+                        {cell.label}
+                        {cell.isToday && <span style={{position:'absolute',left:'50%',bottom:'3px',width:'4px',height:'4px',marginLeft:'-2px',borderRadius:'50%',background:'#0E1A24'}}></span>}
+                      </div>
+                    );
+                  })}
+                </div>
+                <div style={{marginTop:'24px'}}>
+                  <div style={{fontSize:'15px',fontWeight:600,marginBottom:'6px'}}>Time zone</div>
+                  <div style={{display:'flex',alignItems:'center',gap:'8px',fontSize:'16px',fontWeight:400}}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1A24" strokeWidth="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2c3 3 4.5 6.5 4.5 10S15 19 12 22c-3-3-4.5-6.5-4.5-10S9 5 12 2Z"></path></svg>
+                    Doha, Arabia Standard Time
+                  </div>
+                </div>
+              </div>
+              <div style={{marginTop:'20px',padding:'20px 28px 24px',borderTop:'1px solid #DDE1E4',fontSize:'14px',lineHeight:1.6,color:'#55606A'}}>Choose a day and you will pick your time in my Google Calendar. Link not opening? Message <a href="https://t.me/mullaum" style={{color:ACCENT,textDecoration:'underline'}}>@mullaum</a> on Telegram.</div>
             </div>
           </div>
-        </section>
+        </div>
 
-        {/* Shared sections */}
-        <Suspense fallback={<div className="min-h-screen" />}>
-          <ContactForm lang={lang} />
-          <Partners lang={lang} />
-        </Suspense>
-      </main>
+        {/* Footer */}
+        <div style={{position:'relative',overflow:'hidden',background:'#F0F0F0',color:'#0E1A24'}}>
+          <svg viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" style={{position:'absolute',left:0,right:0,bottom:0,width:'100%',height:'160px'}} aria-hidden="true">
+            <g fill="none" stroke="#0E1A24" strokeWidth="1.2">
+              <rect x="40" y="90" width="46" height="70"></rect><rect x="96" y="62" width="34" height="98"></rect><rect x="140" y="102" width="56" height="58"></rect>
+              <rect x="230" y="46" width="40" height="114"></rect><rect x="278" y="80" width="30" height="80"></rect>
+              <rect x="352" y="30" width="14" height="130"></rect><ellipse cx="359" cy="52" rx="20" ry="6"></ellipse>
+              <rect x="420" y="60" width="46" height="100"></rect><path d="M420 60 Q443 30 466 60Z"></path>
+              <polygon points="540,160 566,14 592,160"></polygon>
+              <rect x="630" y="86" width="52" height="74"></rect><rect x="690" y="56" width="32" height="104"></rect>
+              <rect x="770" y="40" width="38" height="120"></rect><rect x="816" y="94" width="48" height="66"></rect>
+              <rect x="910" y="66" width="44" height="94"></rect><path d="M910 66 Q932 38 954 66Z"></path>
+              <rect x="1010" y="26" width="12" height="134"></rect><ellipse cx="1016" cy="48" rx="18" ry="5"></ellipse>
+              <rect x="1080" y="80" width="50" height="80"></rect><rect x="1140" y="54" width="34" height="106"></rect>
+              <rect x="1220" y="98" width="56" height="62"></rect><rect x="1286" y="70" width="38" height="90"></rect>
+              <polygon points="1350,160 1372,34 1394,160"></polygon>
+            </g>
+          </svg>
+          <div style={{position:'relative',maxWidth:'1200px',margin:'0 auto',padding:'64px 32px 190px',display:'flex',flexWrap:'wrap',gap:'28px 64px',justifyContent:'space-between',alignItems:'flex-start'}}>
+            <div style={{flex:'1 1 360px'}}>
+              <div style={{fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'26px',fontWeight:400,marginBottom:'6px'}}>Begarys Otarov</div>
+              <div style={{fontSize:'16px',color:'#3A4651',marginBottom:'18px'}}>Business Consulting | Doha, Qatar</div>
+              <div style={{fontSize:'14px',lineHeight:1.65,color:'#55606A',maxWidth:'460px'}}>Consultations are advisory. Decisions on licences, incentives and approvals are made by Qatari authorities.</div>
+            </div>
+            <div style={{display:'flex',flexDirection:'column',gap:'10px',fontSize:'16px',fontWeight:400}}>
+              <a className="nav" href="https://t.me/mullaum">Telegram: @mullaum</a>
+              <div style={{marginTop:'8px',color:'#3A4651'}}><span lang="ar" dir="rtl" style={{fontFamily:"'Noto Kufi Arabic',sans-serif",fontSize:'20px'}}>الدوحة، قطر</span></div>
+            </div>
+          </div>
+        </div>
 
-      <Footer lang={lang} />
-    </div>
+      </div>
+    </>
   );
 };
 
