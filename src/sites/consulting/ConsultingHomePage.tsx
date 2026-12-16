@@ -257,13 +257,15 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
                 <div style={{fontSize:'16px',color:'#D5DBE0',margin:'0 0 28px'}}>Pay online, then choose a time that suits you.</div>
                 <a className="btn" href={PAY_URL} style={{display:'block',textAlign:'center',background:'#FFFFFF',color:'#0E1A24',padding:'18px 28px',fontSize:'18px',fontWeight:600}}>Book Your Consultation</a>
                 <div style={{marginTop:'20px',paddingTop:'20px',borderTop:'1px solid rgba(255,255,255,0.2)',fontSize:'15px',color:'#D5DBE0',textAlign:'center'}}>
-                  <div style={{marginBottom:'10px'}}>Or pay via Kaspi Gold:</div>
-                  <button
-                    onClick={() => { navigator.clipboard.writeText('77770106219'); alert('Number copied! Open Kaspi app → Transfers → Paste number'); }}
-                    style={{background:'#F14635',color:'#FFFFFF',border:'none',padding:'14px 24px',fontSize:'16px',fontWeight:600,borderRadius:'8px',cursor:'pointer'}}
+                  <div style={{marginBottom:'10px'}}>Or pay via Kaspi:</div>
+                  <a
+                    href="https://pay.kaspi.kz/pay?phone=77770106219"
+                    target="_blank"
+                    rel="noopener"
+                    style={{display:'inline-block',background:'#F14635',color:'#FFFFFF',padding:'14px 24px',fontSize:'16px',fontWeight:600,borderRadius:'8px',textDecoration:'none'}}
                   >
-                    +7 777 010 62 19 — Copy
-                  </button>
+                    Pay via Kaspi — +7 777 010 62 19
+                  </a>
                 </div>
               </div>
             </div>
