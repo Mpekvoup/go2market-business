@@ -256,9 +256,14 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
                 <div style={{display:'flex',alignItems:'baseline',gap:'10px',marginBottom:'24px'}}><span className="bigprice" style={{fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'52px',lineHeight:1,fontWeight:600}}>$100</span><span style={{fontSize:'17px',color:'#D5DBE0'}}>/ 30 minutes</span></div>
                 <div style={{fontSize:'16px',color:'#D5DBE0',margin:'0 0 28px'}}>Pay online, then choose a time that suits you.</div>
                 <a className="btn" href={PAY_URL} style={{display:'block',textAlign:'center',background:'#FFFFFF',color:'#0E1A24',padding:'18px 28px',fontSize:'18px',fontWeight:600}}>Book Your Consultation</a>
-                <div style={{marginTop:'20px',paddingTop:'20px',borderTop:'1px solid rgba(255,255,255,0.2)',fontSize:'15px',color:'#D5DBE0'}}>
-                  <div style={{marginBottom:'8px'}}>Or pay via Kaspi:</div>
-                  <div style={{fontFamily:'monospace',fontSize:'18px',color:'#FFFFFF',fontWeight:600}}>+7 777 010 62 19</div>
+                <div style={{marginTop:'20px',paddingTop:'20px',borderTop:'1px solid rgba(255,255,255,0.2)',fontSize:'15px',color:'#D5DBE0',textAlign:'center'}}>
+                  <div style={{marginBottom:'10px'}}>Or pay via Kaspi Gold:</div>
+                  <button
+                    onClick={() => { navigator.clipboard.writeText('77770106219'); alert('Number copied! Open Kaspi app → Transfers → Paste number'); }}
+                    style={{background:'#F14635',color:'#FFFFFF',border:'none',padding:'14px 24px',fontSize:'16px',fontWeight:600,borderRadius:'8px',cursor:'pointer'}}
+                  >
+                    +7 777 010 62 19 — Copy
+                  </button>
                 </div>
               </div>
             </div>
