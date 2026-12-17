@@ -81,7 +81,7 @@ const content = {
       { q: 'Is this an online meeting?', a: 'Yes. The consultation takes place online.' },
     ],
     bookingTitle: "Let's Explore Your Business Opportunities in Qatar.",
-    bookingDesc: 'Bring your idea, business challenge, or expansion plans. Let's discuss the possibilities.',
+    bookingDesc: "Bring your idea, business challenge, or expansion plans. Let's discuss the possibilities.",
     payOnline: 'Pay online, then choose a time that suits you.',
     bookYour: 'Book Your Consultation',
     orPayKaspi: 'Or pay via Kaspi:',
@@ -432,7 +432,7 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
                 <div style={{marginTop:'20px',paddingTop:'20px',borderTop:'1px solid rgba(255,255,255,0.2)',fontSize:'15px',color:'#D5DBE0',textAlign:'center'}}>
                   <div style={{marginBottom:'10px'}}>{t.orPayKaspi}</div>
                   <a
-                    href="https://pay.kaspi.kz/pay?phone=77770106219"
+                    href="https://pay.kaspi.kz/pay/v3hq2q0e"
                     target="_blank"
                     rel="noopener"
                     style={{display:'inline-block',background:'#F14635',color:'#FFFFFF',padding:'14px 24px',fontSize:'16px',fontWeight:600,borderRadius:'8px',textDecoration:'none'}}
