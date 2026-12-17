@@ -106,7 +106,7 @@ const content = {
     heroTitle: 'Откройте бизнес-возможности в Катаре',
     heroDesc: 'Узнайте, как работает катарский рынок, найдите подходящие возможности и поймите практические шаги для выхода на рынок.',
     bookConsultation: 'Записаться на консультацию',
-    price: '$100',
+    price: '50 000 ₸',
     duration: '/ 30 минут',
     privateOnline: 'Личная онлайн-консультация',
     oneService: 'Одна услуга, одна цена, без пакетов',
@@ -222,7 +222,7 @@ const content = {
 };
 
 const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
-  const [lang, setLang] = useState<Lang3>('en');
+  const [lang, setLang] = useState<Lang3>('ru');
   const t = content[lang];
 
   const now = new Date();
