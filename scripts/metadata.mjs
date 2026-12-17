@@ -36,15 +36,15 @@ export const SITES = {
   consulting: {
     domain: 'consulting.go2market.qa',
     title: {
-      en: 'Qatar Market Research for Businesses | G2M',
-      ru: 'Анализ рынка Катара для бизнеса | G2M'
+      en: 'Business Consultation | G2M',
+      ru: 'Бизнес-консультация | G2M'
     },
     description: {
-      en: 'Paid Qatar market research and market-entry planning for entrepreneurs, startups, and companies. Scope and format are agreed before work begins.',
-      ru: 'Платный анализ рынка Катара и план выхода для предпринимателей, стартапов и компаний. Объём и формат согласовываются до начала работы.'
+      en: 'Book a consultation with Begarys Otarov. Business expansion, company setup and market entry in Qatar.',
+      ru: 'Запишитесь на консультацию к Бегарысу Отарову. Расширение бизнеса, открытие компании и выход на рынок Катара.'
     },
     canonical: 'https://consulting.go2market.qa/',
-    ogImage: 'https://consulting.go2market.qa/images/hero/qatar.jpg'
+    ogImage: 'https://consulting.go2market.qa/images/og-consulting.jpg'
   },
   registration: {
     domain: 'registration.go2market.qa',
