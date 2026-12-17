@@ -44,7 +44,7 @@ export const SITES = {
       ru: 'Запишитесь на консультацию к Бегарысу Отарову. Расширение бизнеса, открытие компании и выход на рынок Катара.'
     },
     canonical: 'https://consulting.go2market.qa/',
-    ogImage: 'https://consulting.go2market.qa/images/og-consulting.jpg'
+    ogImage: 'https://consulting.go2market.qa/images/og-consulting.png'
   },
   registration: {
     domain: 'registration.go2market.qa',
