@@ -303,7 +303,7 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
               <div style={{margin:'0 0 28px',fontSize:'14px',fontWeight:600,letterSpacing:'.14em',color:ACCENT}}>{t.tagline}</div>
               <h1 className="h1" style={{margin:'0 0 28px',fontFamily:"'Noto Serif Display',Georgia,serif",fontSize:'clamp(40px,5.4vw,68px)',lineHeight:1.08,fontWeight:400,letterSpacing:'-0.015em',maxWidth:'760px'}}>{t.heroTitle}</h1>
               <p style={{margin:'0 0 40px',fontSize:'21px',lineHeight:1.55,color:'#3A4651',maxWidth:'600px'}}>{t.heroDesc}</p>
-              <a className="btn" href={PAY_URL} style={{display:'inline-block',background:ACCENT,color:'#FFFFFF',padding:'18px 36px',fontSize:'18px',fontWeight:600}}>{t.bookConsultation}</a>
+              <a className="btn" href="#book" style={{display:'inline-block',background:ACCENT,color:'#FFFFFF',padding:'18px 36px',fontSize:'18px',fontWeight:600}}>{t.bookConsultation}</a>
             </div>
             <div className="ph" style={{flex:'0 1 380px',minWidth:'260px',position:'relative'}}>
               <div style={{position:'absolute',top:'22px',left:'22px',right:'-22px',bottom:'-22px',background:'#0E1A24'}} aria-hidden="true"></div>
