@@ -430,14 +430,15 @@ const ConsultingHomePage: React.FC<ConsultingHomePageProps> = () => {
                 <div style={{fontSize:'16px',color:'#D5DBE0',margin:'0 0 28px'}}>{t.payOnline}</div>
                 <a className="btn" href={PAY_URL} style={{display:'block',textAlign:'center',background:'#FFFFFF',color:'#0E1A24',padding:'18px 28px',fontSize:'18px',fontWeight:600}}>{t.bookYour}</a>
                 <div style={{marginTop:'20px',paddingTop:'20px',borderTop:'1px solid rgba(255,255,255,0.2)',fontSize:'15px',color:'#D5DBE0',textAlign:'center'}}>
-                  <div style={{marginBottom:'10px'}}>{t.orPayKaspi}</div>
+                  <div style={{marginBottom:'12px'}}>{t.orPayKaspi}</div>
                   <a
                     href="https://pay.kaspi.kz/pay/v3hq2q0e"
                     target="_blank"
                     rel="noopener"
-                    style={{display:'inline-block',background:'#F14635',color:'#FFFFFF',padding:'14px 24px',fontSize:'16px',fontWeight:600,borderRadius:'8px',textDecoration:'none'}}
+                    style={{display:'inline-flex',alignItems:'center',gap:'12px',background:'#FFFFFF',color:'#0E1A24',padding:'16px 28px',fontSize:'16px',fontWeight:600,borderRadius:'12px',textDecoration:'none',boxShadow:'0 4px 12px rgba(0,0,0,0.15)'}}
                   >
-                    {t.payKaspi} — +7 777 010 62 19
+                    <img src="https://kaspi.kz/img/Logo.svg" alt="Kaspi" style={{height:'24px',width:'auto'}} />
+                    <span>{t.payKaspi}</span>
                   </a>
                 </div>
               </div>
